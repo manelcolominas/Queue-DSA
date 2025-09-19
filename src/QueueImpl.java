@@ -17,8 +17,14 @@ public class QueueImpl<E> implements Queue<E>{
 
 
     public E pop() throws EmptyQueueException {
-        // TO-DO
-        return null;
+        if(isEmpty()) throw new EmptyQueueException();
+        E e = this.data[0];
+        for(int i = 1; i < p; i++) // desplazo
+        {
+            this.data[i-1] = this.data[i];
+        }
+        p--;
+        return e;
     }
 
     private boolean isFull() {
