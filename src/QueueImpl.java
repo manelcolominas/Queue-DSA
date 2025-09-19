@@ -3,7 +3,7 @@ public class QueueImpl<E> implements Queue<E>{
     private int p;
 
     public QueueImpl(int len) {
-        // TO-DO
+        this.p = 0;
         this.data = (E[])new Object[len];
     }
 
@@ -28,13 +28,13 @@ public class QueueImpl<E> implements Queue<E>{
     }
 
     private boolean isFull() {
-        // TO-DO
-        return false;
+        if (this.p == this.data.length) return true;
+        else return false;
     }
 
     private boolean isEmpty() {
-        // TO-DO
-        return false;
+        if (this.p == 0) return true;
+        else return false;
     }
 
     public int size() {
